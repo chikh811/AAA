@@ -22,6 +22,21 @@ const japanese = [
     pack:"2本入り 34,000ウォン"
   },
   {
+    name:"釜山シアッホットクパイ", korean:"부산씨앗호떡파이",
+    image:"hotteok", photo:"seeds", id:"hotteok", city:"BUSAN",
+    url:"https://www.coupang.com/vp/products/9876227820?vendorItemId=96492909015",
+    title:["釜山の味を、","おみやげに。"],
+    intro:["屋台でおなじみのシアッホットク。","香ばしい種をたっぷり包んだパイです。"],
+    detail:"釜山の屋台で人気の「シアッホットク」は、種をたっぷり詰めた韓国のおやつ。嘯月堂は釜山への出店を機に、その味をパイに仕立てました。ひとつずつ個包装で、旅のおみやげにぴったりです。",
+    pack:"6個入り 25,000ウォン ／ 8個入り 32,000ウォン ／ 12個入り 46,000ウォン（Coupang掲載価格）",
+    ko:{
+      name:"부산씨앗호떡파이", title:["부산의 맛을,","여행 선물로."],
+      intro:["부산 골목에서 만난 씨앗호떡의 맛.","달콤한 파이 속에 고소한 씨앗이 가득해요."],
+      detail:"소월당이 부산에 진출하며 부산의 길거리 간식 씨앗호떡을 파이로 구워냈습니다. 한입 베어 물면 달콤한 속에 고소한 씨앗이 씹혀요. 하나씩 포장해 여행을 마치고 돌아와 가까운 사람들과 나누기 좋습니다.",
+      pack:"6개입 25,000원 / 8개입 32,000원 / 12개입 46,000원 (쿠팡 판매가)"
+    }
+  },
+  {
     name:"ナッツクッキー", korean:"견과 쿠키",
     ko:{"name":"견과 쿠키","title":["차 한 잔에,","고소함을."],"intro":["견과류와 곡물을 듬뿍 넣어 구운","바삭한 쿠키입니다."],"detail":"고객 감사 선물로 만들었다가 많은 분들의 요청으로 정식 출시한 쿠키입니다. 홍차나 커피와 함께 즐겨 보세요.","pack":"6개입 12,000원 / 12개입 23,000원"},
     image:"cookie", photo:"nuts", id:72,
@@ -113,7 +128,7 @@ export default function Home(){
     <main>
       <section aria-label={kr?"추천 제품":"おすすめ商品"} className="hero relative grid overflow-hidden">
         <div className="copy flex flex-col items-start justify-center">
-          <div className="eyebrow flex items-center gap-3"><i/>ULSAN, KOREA</div>
+          <div className="eyebrow flex items-center gap-3"><i/>{slide.city || "ULSAN"}, KOREA</div>
           <div aria-live="polite" key={slide.image} className="appear">
             <h1>{slide.title[0]}<br/>{slide.title[1]}</h1>
             <p>{slide.intro[0]}<br/>{slide.intro[1]}</p>
@@ -127,7 +142,7 @@ export default function Home(){
             <button aria-label={kr?"다음 제품":"次の商品"} onClick={()=>turn(1)}><Arrow/></button>
           </div>
         </div>
-        <div className="counter absolute flex items-center gap-3">0{index+1}<span><i style={{width:((index+1)/slides.length*100)+"%"}}/></span>03</div>
+        <div className="counter absolute flex items-center gap-3">0{index+1}<span><i style={{width:((index+1)/slides.length*100)+"%"}}/></span>{String(slides.length).padStart(2,"0")}</div>
       </section>
       <section id="products">
         <div className="flex items-center justify-between mb-7">
@@ -135,7 +150,7 @@ export default function Home(){
           <button className="more flex items-center gap-3" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{kr ? (expanded?"접기":"전체 제품") : (expanded?"閉じる":"すべての商品")} <Arrow direction={expanded?-90:0}/></button>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-6 gap-y-10">
-          {products.slice(0,expanded?6:3).map(p=><button key={p.id} className="product text-left group" onClick={()=>showProduct(p)}>
+          {products.slice(0,expanded?products.length:3).map(p=><button key={p.id} className="product text-left group" onClick={()=>showProduct(p)}>
             <div className="overflow-hidden rounded-2xl"><img loading="lazy" src={"/"+(p.id===15?"box":p.image)+".jpg"} alt={p.name} className="aspect-[1.22] object-cover w-full transition-transform duration-500 group-hover:scale-105"/></div>
             <div className="flex items-center justify-between mt-4"><h3>{p.name}</h3><Arrow direction={-45}/></div>
             <small lang={kr?"ja":"ko"}>{kr ? japanese.find(item=>item.id===p.id).name : p.korean}</small>
@@ -167,7 +182,7 @@ export default function Home(){
         <div className="p-7">
           <h2 id="name">{selected.name}</h2>
           <p>{selected.detail}</p><p>{selected.pack}</p>
-          <a className="pill primary" href={"https://sowoldang.com/product/detail.html?product_no="+selected.id} target="_blank" rel="noreferrer">{kr?"공식몰에서 보기":"公式ストアで見る（韓国語）"}<Arrow direction={-45}/></a>
+          <a className="pill primary" href={selected.url || "https://sowoldang.com/product/detail.html?product_no="+selected.id} target="_blank" rel="noreferrer">{selected.url ? (kr?"쿠팡에서 보기":"Coupangで見る（韓国語）") : (kr?"공식몰에서 보기":"公式ストアで見る（韓国語）")}<Arrow direction={-45}/></a>
         </div>
       </div>
     </dialog>
